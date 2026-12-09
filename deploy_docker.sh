@@ -3,6 +3,14 @@ set -e
 
 REPO_DIR="/data/flask-cml-deploy"
 
+if [ ! -d "$REPO_DIR/.git" ]; then
+  sudo mkdir -p /data
+  sudo chown -R cisco:cisco /data
+  git clone https://github.com/ad4mm-30/flask-cml-deploy.git "$REPO_DIR"
+else
+  cd "$REPO_DIR" && git pull origin main || true
+fi
+
 sudo docker build -t flask-app:latest "$REPO_DIR/flask_app"
 sudo docker build -t flask-app-login:latest "$REPO_DIR/flask_app_login"
 
