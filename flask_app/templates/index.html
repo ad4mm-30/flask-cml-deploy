@@ -1,4 +1,20 @@
-﻿<html>
-<head><title>Flask App 1</title><link rel="stylesheet" href="/static/style.css"></head>
-<body><h1>App 1 - Client IP: {{ request.remote_addr }}</h1></body>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Flask App 1</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>App 1 - Client IP: {{ request.remote_addr }}</h1>
+  <h2>Heure actuelle : <span id="clock"></span></h2>
+
+  <script>
+    function updateClock() {
+      document.getElementById('clock').textContent = new Date().toLocaleString('fr-BE');
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
 </html>
